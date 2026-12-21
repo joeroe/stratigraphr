@@ -2,7 +2,7 @@ Package: stratigraphr
 Type: Package
 Title: Archaeological Stratigraphy and Chronological Sequences
 Version: 0.5.0.9000
-Authors@R: person("Joe", "Roe", email = "joe@joeroe.io",
+Authors@R: person("Joe", "Roe", email = "joeroe@archaeo.dev",
   role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0002-1011-1244"))
 Description: A tidy framework for working with archaeological stratigraphy and
     chronology. Includes tools for reading, analysing, and visualising
