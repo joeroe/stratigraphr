@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/joeroe/stratigraphr/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/joeroe/stratigraphr/blob/v0.5.1/DESCRIPTION)
 
 Roe J (2026). *stratigraphr: Archaeological Stratigraphy and
 Chronological Sequences*. R package version 0.5.1,
