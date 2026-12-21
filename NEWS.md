@@ -3,6 +3,8 @@
 - The `cql` vignette no longer downloads OxCal at build time. Examples using
   oxcAAR are only run when a local OxCal executable has been configured with
   `oxcAAR::setOxcalExecutablePath()`.
+- Removed an outdated note in the `cql` vignette claiming that the CRAN version
+  of oxcAAR cannot read posterior probabilities (supported since oxcAAR 1.1.0)
 
 # stratigraphr 0.5.0
 
