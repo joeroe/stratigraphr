@@ -190,12 +190,9 @@ plot(oxcal_parsed)
 calcurve_plot(oxcal_parsed)
 ```
 
-The current CRAN version of oxcAAR (v. 1.0.0) does not read the
-posterior probabilities produced by a model with Bayesian calibration,
-so to work with these you need to install the latest development version
-(`devtools::install_github("ISAAKiel/oxcAAR")`). With this,
+For models with Bayesian calibration,
 [`oxcAAR::parseOxcalOutput()`](https://rdrr.io/pkg/oxcAAR/man/parseOxcalOutput.html)
-also contains the modelled results in `$posterior_sigma_ranges` and
+also returns the modelled results in `$posterior_sigma_ranges` and
 `$posterior_probabilities`. Again, you can quickly visualise these with
 the built-in plotting functions:
 
