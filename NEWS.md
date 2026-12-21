@@ -1,3 +1,5 @@
+# stratigraphr (development version)
+
 # stratigraphr 0.5.1
 
 - The `cql` vignette no longer downloads OxCal at build time. Examples using
