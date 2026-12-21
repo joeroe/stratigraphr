@@ -34,6 +34,40 @@ jobs:
           extra-packages: any::pkgdown, local::.
           needs: website
 
+      - name: Set OxCal cache key date
+        id: date
+        run: echo "yyyymm=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache OxCal
+        id: cache-oxcal
+        uses: actions/cache@v4
+        with:
+          path: ~/oxcal
+          key: oxcal-${{ runner.os }}-${{ steps.date.outputs.yyyymm }}
+          restore-keys: |
+            oxcal-${{ runner.os }}-
+
+      - name: Download OxCal
+        if: steps.cache-oxcal.outputs.cache-hit != 'true'
+        # OxCal is only used to render examples on the pkgdown site; if the
+        # download fails (e.g. c14.arch.ox.ac.uk is down) they are skipped.
+        continue-on-error: true
+        run: |
+          curl -fSL https://c14.arch.ox.ac.uk/OxCalDistribution.zip -o /tmp/oxcal.zip
+          unzip -q /tmp/oxcal.zip -d ~/oxcal
+          chmod +x ~/oxcal/OxCal/bin/OxCalLinux
+          rm /tmp/oxcal.zip
+
+      - name: Configure OxCal executable path
+        run: |
+          exe <- file.path(Sys.getenv("HOME"), "oxcal", "OxCal", "bin", "OxCalLinux")
+          if (file.exists(exe)) {
+            writeLines(sprintf("options(oxcAAR.oxcal_path = %s)", deparse(exe)), ".Rprofile")
+          } else {
+            message("OxCal not available; OxCal examples will not be rendered")
+          }
+        shell: Rscript {0}
+
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
         shell: Rscript {0}

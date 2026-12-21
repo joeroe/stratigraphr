@@ -1,5 +1,9 @@
 # stratigraphr (development version)
 
+- The `cql` vignette no longer downloads OxCal at build time. Examples using
+  oxcAAR are only run when a local OxCal executable has been configured with
+  `oxcAAR::setOxcalExecutablePath()`.
+
 # stratigraphr 0.5.0
 
 - `stratigraph()` supports tidy/long-format data frames where each row

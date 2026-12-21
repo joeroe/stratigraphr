@@ -113,14 +113,22 @@ This depends on a local installation of OxCal.
 If you already have one installed, you can set the path to the executable using `oxcAAR::setOxcalExecutablePath()`.
 Otherwise, use `oxcAAR::quickSetupOxcal()` to download one, for example to a temporary directory:
 
-```{r oxcaar-setup, results=FALSE, message=FALSE}
+```{r oxcaar-setup, results=FALSE, message=FALSE, eval=FALSE}
 library("oxcAAR")
 quickSetupOxcal(path = tempdir())
 ```
 
+```{r oxcaar-check, include=FALSE}
+has_oxcal <- requireNamespace("oxcAAR", quietly = TRUE) &&
+  file.exists(getOption("oxcAAR.oxcal_path", ""))
+if (has_oxcal) {
+  library("oxcAAR")
+}
+```
+
 You can then use `oxcAAR::executeOxcalScript()` to run the CQL script and `oxcAAR::readOxcalOutput()` to read the output back into R.
 
-```{r oxcaar-execute, results=FALSE, message=FALSE}
+```{r oxcaar-execute, results=FALSE, message=FALSE, eval=has_oxcal}
 executeOxcalScript(oxcal_cql) |>
   readOxcalOutput() ->
   oxcal_output
@@ -128,7 +136,7 @@ executeOxcalScript(oxcal_cql) |>
 
 You can parse the output with `oxcAAR::parseOxcalOutput()` and visualise it using `oxcAAR`'s built-in plotting functions:
 
-```{r oxcaar-plot, fig.show="hold"}
+```{r oxcaar-plot, fig.show="hold", eval=has_oxcal}
 oxcal_parsed <- oxcAAR::parseOxcalOutput(oxcal_output)
 plot(oxcal_parsed)
 calcurve_plot(oxcal_parsed)
