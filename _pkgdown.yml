@@ -30,3 +30,9 @@ reference:
 - contents:
   - harris12
   - shub1
+
+news:
+  releases:
+  - text: "stratigraphr 0.5.0"
+    href: https://joeroe.io/2026/12/21/stratigraphr-0.5.0.html
+
