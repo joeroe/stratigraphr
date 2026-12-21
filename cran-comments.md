@@ -1,8 +1,9 @@
-This is a resubmission. I have fixed the format of the references in the package
-description and removed \donttest{} from the examples for write_oxcal().
+This is a minor release to address an R CMD check error. Building the 'cql'
+vignette no longer relies on an external server (which is temporarily down).
+
+I have also updated the maintainer email to match my other CRAN packages;
+please see previous correspondance for confirmation.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
-
-* This is a new release.
+0 errors | 0 warnings | 0 notes
